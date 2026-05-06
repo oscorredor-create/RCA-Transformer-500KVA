@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RCA & Diagnóstico - Transformador 500 KVA | OC 4500041506</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- HEADER WITH SYSTEM DATA & INCIDENT CONTEXT -->
+    <header>
+      <div class="header-content">
+        <div class="header-text">
+          <h1>Análisis de Causa Raíz (RCA)</h1>
+          <div class="subtitle">
+            <span class="icon">⚡</span> Falla de Acometida MT - Transformador de Distribución 500 KVA
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="meta-item">
+            <div class="meta-label">Equipo Protegido</div>
+            <div class="meta-val highlight-yellow">Transformador 500 KVA</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Relación de Tensión</div>
+            <div class="meta-val">13800 V / 440 - 220 V</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Orden de Compra (Reemplazo)</div>
+            <div class="meta-val highlight-blue">OC 4500041506</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Alcance del Contrato</div>
+            <div class="meta-val">Pruebas + Suministro e Inst.</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs-navigation">
+      <button class="tab-btn active" onclick="switchTab(event, 'resumen-tab')">
+        <span>📋</span> Ficha Técnica e Incidente
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'ishikawa-tab')">
+        <span>🐟</span> Diagrama de Ishikawa
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'whys-tab')">
+        <span>❓</span> Los 5 Porqués
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tests-tab')">
+        <span>🔬</span> Laboratorio de Pruebas & OC
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'capa-tab')">
+        <span>🛡️</span> Plan de Acción CAPA
+      </button>
+    </nav>
+
+    <!-- TAB 1: FICHA TÉCNICA E INCIDENTE -->
+    <section id="resumen-tab" class="tab-pane active">
+      <div class="contract-grid">
+        
+        <!-- Ficha Técnica de la Acometida Dañada y Reemplazada -->
+        <div class="card">
+          <h3 class="card-title"><span class="icon">📐</span> Especificaciones de la Acometida y Transformador</h3>
+          <div class="contract-specs-list">
+            <div class="spec-item">
+              <div class="spec-icon">🔌</div>
+              <div class="spec-text">
+                <h5>Transformador de Potencia</h5>
+                <p>Capacidad de 500 KVA. Tensión primaria 13.8 kV (Delta), tensión secundaria en estrella con neutro accesible 440/254 V - conexión adicional 220/127 V. Grupo vectorial Dyn11.</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">🛡️</div>
+              <div class="spec-text">
+                <h5>Nueva Acometida de Media Tensión</h5>
+                <p>Cable de MT con aislamiento de Polietileno Reticulado (XLPE) de 15 Kv de nivel de tensión, calibre 2/0 AWG trifásico (3 conductores independientes), longitud de 10 metros.</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">⛓️</div>
+              <div class="spec-text">
+                <h5>Terminales y Conectores</h5>
+                <p>Terminales premoldeadas tipo interior en ambos extremos (extremo celda de protección / extremo pasatapas de alta tensión del transformador).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen del Incidente -->
+        <div class="card" style="border-left: 4px solid var(--accent-red);">
+          <h3 class="card-title" style="color: var(--accent-red);"><span class="icon">⚠️</span> Resumen de la Falla</h3>
+          <p style="font-size: 0.95rem; margin-bottom: 1rem; color: #cbd5e1;">
+            Se presentó un disparo de la protección de media tensión (fusibles limitadores) asociado al Transformador de 500 KVA, interrumpiendo el flujo eléctrico del proceso productivo.
+          </p>
+          <div class="contract-specs-list">
+            <div class="spec-item" style="background: rgba(239, 68, 68, 0.05); border-color: rgba(239, 68, 68, 0.1);">
+              <div class="spec-icon" style="color: var(--accent-red); background: rgba(239, 68, 68, 0.1);">🔥</div>
+              <div class="spec-text">
+                <h5 style="color: #fca5a5;">Origen del Daño</h5>
+                <p>Falla dieléctrica catastrófica (perforación de aislamiento) en la acometida antigua de media tensión, concentrado en la zona de transición terminal-cable debido a degradación por humedad y fatiga térmica.</p>
+              </div>
+            </div>
+            <div class="spec-item" style="background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.1);">
+              <div class="spec-icon" style="color: var(--accent-green); background: rgba(16, 185, 129, 0.1);">🛠️</div>
+              <div class="spec-text">
+                <h5 style="color: #6ee7b7;">Solución Aplicada</h5>
+                <p>Sustitución inmediata del conductor y terminales bajo la <strong>OC 4500041506</strong> ejecutada por contratista especializado. Se incluyeron pruebas de diagnóstico completas para garantizar la integridad de los devanados del transformador tras el cortocircuito.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: DIAGRAMA DE ISHIKAWA -->
+    <section id="ishikawa-tab" class="tab-pane">
+      <div class="ishikawa-layout">
+        
+        <!-- Interactive SVG Fishbone Diagram -->
+        <div class="card ishikawa-canvas-card">
+          <h3 class="card-title"><span class="icon">📊</span> Diagrama de Espina de Pescado Interactivo</h3>
+          
+          <svg id="fishbone-svg" viewBox="0 0 800 420">
+            <!-- Central Spine and Arrow -->
+            <line x1="50" y1="210" x2="680" y2="210" class="fishbone-spine" />
+            <polygon points="680,200 705,210 680,220" class="fishbone-arrow" />
+            
+            <!-- Effect Head Box -->
+            <rect x="705" y="160" width="85" height="100" rx="6" class="fishbone-head" />
+            <text x="747" y="195" class="fishbone-head-text">FALLA DE</text>
+            <text x="747" y="213" class="fishbone-head-text">ACOMETIDA</text>
+            <text x="747" y="231" class="fishbone-head-text">Y PARADA</text>
+            <text x="747" y="248" class="fishbone-head-text" style="font-size: 11px; fill: var(--accent-yellow);">T-500KVA</text>
+
+            <!-- Diagonal Bones (6 Primary Branches) -->
+            <!-- 1. MATERIALES (Top Left) -->
+            <g class="fishbone-bone-group active" onclick="selectBone('materiales')" id="bone-materiales">
+              <line x1="150" y1="210" x2="250" y2="60" class="fishbone-bone" />
+              <text x="255" y="55" class="fishbone-bone-label">MATERIALES</text>
+              
+              <!-- Sub-bones for Materiales -->
+              <line x1="183" y1="160" x2="225" y2="160" class="fishbone-subbone" />
+              <text x="230" y="163" class="fishbone-subbone-text">Aislamiento antiguo degradado</text>
+              <line x1="216" y1="110" x2="250" y2="110" class="fishbone-subbone" />
+              <text x="255" y="113" class="fishbone-subbone-text">Terminales con sellado deficiente</text>
+            </g>
+
+            <!-- 2. MANO DE OBRA (Top Middle) -->
+            <g class="fishbone-bone-group" onclick="selectBone('mano-obra')" id="bone-mano-obra">
+              <line x1="330" y1="210" x2="430" y2="60" class="fishbone-bone" />
+              <text x="435" y="55" class="fishbone-bone-label">MANO DE OBRA</text>
+              
+              <!-- Sub-bones for Mano de Obra -->
+              <line x1="363" y1="160" x2="400" y2="160" class="fishbone-subbone" />
+              <text x="405" y="163" class="fishbone-subbone-text">Mal radio de curvatura (tensión)</text>
+              <line x1="396" y1="110" x2="430" y2="110" class="fishbone-subbone" />
+              <text x="435" y="113" class="fishbone-subbone-text">Deficiente sellado de terminal</text>
+            </g>
+
+            <!-- 3. MÉTODOS (Top Right) -->
+            <g class="fishbone-bone-group" onclick="selectBone('metodos')" id="bone-metodos">
+              <line x1="510" y1="210" x2="610" y2="60" class="fishbone-bone" />
+              <text x="615" y="55" class="fishbone-bone-label">MÉTODOS</text>
+              
+              <!-- Sub-bones for Métodos -->
+              <line x1="543" y1="160" x2="580" y2="160" class="fishbone-subbone" />
+              <text x="585" y="163" class="fishbone-subbone-text">Sin pruebas de comisionamiento</text>
+              <line x1="576" y1="110" x2="610" y2="110" class="fishbone-subbone" />
+              <text x="615" y="113" class="fishbone-subbone-text">Mantenimiento preventivo reactivo</text>
+            </g>
+
+            <!-- 4. MAQUINARIA/EQUIPOS (Bottom Left) -->
+            <g class="fishbone-bone-group" onclick="selectBone('maquinaria')" id="bone-maquinaria">
+              <line x1="250" y1="360" x2="150" y2="210" class="fishbone-bone" />
+              <text x="255" y="365" class="fishbone-bone-label">MAQUINARIA / EQUIPO</text>
+              
+              <!-- Sub-bones for Maquinaria -->
+              <line x1="216" y1="310" x2="250" y2="310" class="fishbone-subbone" />
+              <text x="255" y="313" class="fishbone-subbone-text">Estrés térmico de bornes de AT</text>
+              <line x1="183" y1="260" x2="225" y2="260" class="fishbone-subbone" />
+              <text x="230" y="263" class="fishbone-subbone-text">Ciclos térmicos del trafo</text>
+            </g>
+
+            <!-- 5. MEDIO AMBIENTE (Bottom Middle) -->
+            <g class="fishbone-bone-group" onclick="selectBone('medio-ambiente')" id="bone-medio-ambiente">
+              <line x1="430" y1="360" x2="330" y2="210" class="fishbone-bone" />
+              <text x="435" y="365" class="fishbone-bone-label">MEDIO AMBIENTE</text>
+              
+              <!-- Sub-bones for Medio Ambiente -->
+              <line x1="396" y1="310" x2="430" y2="310" class="fishbone-subbone" />
+              <text x="435" y="313" class="fishbone-subbone-text">Humedad y condensación en ductos</text>
+              <line x1="363" y1="260" x2="400" y2="260" class="fishbone-subbone" />
+              <text x="405" y="263" class="fishbone-subbone-text">Posible inundación de cárcamos</text>
+            </g>
+
+            <!-- 6. MEDICIÓN (Bottom Right) -->
+            <g class="fishbone-bone-group" onclick="selectBone('medicion')" id="bone-medicion">
+              <line x1="610" y1="360" x2="510" y2="210" class="fishbone-bone" />
+              <text x="615" y="365" class="fishbone-bone-label">MEDICIÓN</text>
+              
+              <!-- Sub-bones for Medición -->
+              <line x1="576" y1="310" x2="610" y2="310" class="fishbone-subbone" />
+              <text x="615" y="313" class="fishbone-subbone-text">Ausencia de pruebas dieléctricas previas</text>
+              <line x1="543" y1="260" x2="580" y2="260" class="fishbone-subbone" />
+              <text x="585" y="263" class="fishbone-subbone-text">Sin monitoreo de descargas parciales</text>
+            </g>
+          </svg>
+
+          <div class="ishikawa-instructions">
+            <div class="pulse-dot"></div> Haz clic en las ramas (espinas) superiores o inferiores para ver el desglose técnico y las causas raíz.
+          </div>
+        </div>
+
+        <!-- Detail Sidebar for the Ishikawa diagram -->
+        <div class="card cause-detail-panel" id="cause-detail-panel">
+          <div class="cause-detail-header">
+            <span class="category-badge" id="cause-badge">Materiales</span>
+            <h4 class="cause-detail-title" id="cause-title">Causas Asociadas a Materiales</h4>
+          </div>
+          <div class="cause-item-list" id="cause-list">
+            <!-- Rendered by JS based on selection -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: 5 PORQUÉS -->
+    <section id="whys-tab" class="tab-pane">
+      <div class="card">
+        <h3 class="card-title"><span class="icon">📈</span> Análisis de los 5 Porqués (Método Deductivo)</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Este análisis desglosa la cadena de eventos físicos e institucionales que permitieron que el daño progresara hasta el fallo del sistema de acometida. Haz clic en cada nivel para enfocar los detalles.
+        </p>
+
+        <div class="whys-timeline-container">
+          
+          <!-- Why 1 -->
+          <div class="why-step-wrapper">
+            <div class="why-step-card" onclick="highlightWhyStep(1)">
+              <div class="why-number-badge">1</div>
+              <div class="why-step-content">
+                <div class="why-question">¿Por qué falló el suministro del transformador de 500 KVA?</div>
+                <div class="why-answer">Por el disparo de los fusibles de protección en media tensión.</div>
+                <div class="why-explanation">La protección de AT operó debido a una corriente de cortocircuito a tierra severa.</div>
+              </div>
+            </div>
+            <div class="why-connector"></div>
+          </div>
+
+          <!-- Why 2 -->
+          <div class="why-step-wrapper">
+            <div class="why-step-card" onclick="highlightWhyStep(2)">
+              <div class="why-number-badge">2</div>
+              <div class="why-step-content">
+                <div class="why-question">¿Por qué se produjo la corriente de cortocircuito a tierra?</div>
+                <div class="why-answer">Por una perforación dieléctrica (falla de aislamiento) en la acometida de media tensión.</div>
+                <div class="why-explanation">El arco eléctrico se originó directamente en la transición del cable de MT con la terminación.</div>
+              </div>
+            </div>
+            <div class="why-connector"></div>
+          </div>
+
+          <!-- Why 3 -->
+          <div class="why-step-wrapper">
+            <div class="why-step-card" onclick="highlightWhyStep(3)">
+              <div class="why-number-badge">3</div>
+              <div class="why-step-content">
+                <div class="why-question">¿Por qué se perforó el aislamiento en la transición terminal-cable?</div>
+                <div class="why-answer">Por degradación severa (Water Treeing / tracking) acelerada por presencia de humedad acumulada.</div>
+                <div class="why-explanation">La humedad se filtró bajo la cubierta protectora exterior debido a una pérdida de hermeticidad histórica.</div>
+              </div>
+            </div>
+            <div class="why-connector"></div>
+          </div>
+
+          <!-- Why 4 -->
+          <div class="why-step-wrapper">
+            <div class="why-step-card" onclick="highlightWhyStep(4)">
+              <div class="why-number-badge">4</div>
+              <div class="why-step-content">
+                <div class="why-question">¿Por qué había pérdida de hermeticidad y acumulación de humedad en la acometida anterior?</div>
+                <div class="why-answer">Debido a un envejecimiento del sellador elástico y a esfuerzos mecánicos por mal radio de curvatura.</div>
+                <div class="why-explanation">El cable original se encontraba sometido a esfuerzos de doblado excesivos, fisurando los sellos de la bota terminal exterior con los ciclos térmicos de carga.</div>
+              </div>
+            </div>
+            <div class="why-connector"></div>
+          </div>
+
+          <!-- Why 5 -->
+          <div class="why-step-wrapper">
+            <div class="why-step-card" onclick="highlightWhyStep(5)">
+              <div class="why-number-badge">5</div>
+              <div class="why-step-content">
+                <div class="why-question">¿Por qué no se detectó o previno esta degradación antes del colapso dieléctrico?</div>
+                <div class="why-answer">Por la falta de un protocolo estandarizado de pruebas eléctricas predictivas periódicas y comisionamiento.</div>
+                <div class="why-explanation">El cable original no había sido sometido a ensayos como Medición de Tangente Delta o Resistencia de Aislamiento, esenciales para mapear la degradación progresiva.</div>
+              </div>
+            </div>
+            <div class="why-connector"></div>
+          </div>
+
+          <!-- Root Cause Resolution -->
+          <div class="root-cause-card">
+            <div class="root-cause-icon">🛡️</div>
+            <div class="root-cause-text">
+              <h4>Causa Raíz Sistémica y Solución por OC 4500041506</h4>
+              <p>
+                La ausencia de controles predictivos en la instalación anterior permitió el colapso. Para eliminar esta causa raíz, mediante la <strong>OC 4500041506</strong> no solo se ejecutó el suministro e instalación de un cable XLPE de 15 Kv calibre 2/0 AWG y nuevas terminales premoldeadas instaladas técnicamente respetando el radio de curvatura, sino que también se implementó el protocolo completo de <strong>6 pruebas eléctricas de diagnóstico de aceptación</strong>, fijando un nuevo estándar de comisionamiento para evitar recurrencias.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRUEBAS ELÉCTRICAS LABORATORY (OC 4500041506) -->
+    <section id="tests-tab" class="tab-pane">
+      
+      <!-- Detalle Técnico de Suministro por OC -->
+      <div class="card" style="border-left: 4px solid var(--accent-blue);">
+        <h3 class="card-title" style="color: var(--accent-blue);"><span class="icon">📦</span> Suministros y Materiales de Contrato - OC 4500041506</h3>
+        <div class="contract-grid" style="margin-bottom: 0; gap: 1rem;">
+          <div class="spec-item">
+            <div class="spec-icon">📐</div>
+            <div class="spec-text">
+              <h5>Cable Media Tensión Tipo XLPE 15 Kv</h5>
+              <p>Conductores de cobre calibre 2/0 AWG, aislamiento de Polietileno Reticulado (XLPE) de alta pureza con blindaje metálico. Longitud total de 10 metros, instalado de forma trifásica continua.</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">🔌</div>
+            <div class="spec-text">
+              <h5>Terminales Premoldeadas de Interior</h5>
+              <p>Terminales contráctiles en frío tipo interior de última generación instaladas en ambos extremos para mitigar esfuerzos en bornes, selladas herméticamente para repeler humedad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consola Interactiva de Pruebas Eléctricas -->
+      <div class="card">
+        <div class="test-lab-header">
+          <div>
+            <h3 style="font-size: 1.4rem; color: #ffffff;"><span class="icon">🔬</span> Laboratorio de Ensayos y Pruebas Eléctricas de Aceptación</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">
+              Ejecute la simulación técnica para verificar los resultados reales de campo obtenidos por el contratista en el Transformador de 500 KVA.
+            </p>
+          </div>
+          <button id="run-simulation-btn" class="sim-btn" onclick="startTestSimulation()">
+            <span>▶️</span> Ejecutar Protocolo de Pruebas
+          </button>
+        </div>
+
+        <!-- Progress bar for running simulation -->
+        <div class="test-progress-bar-container" id="test-progress-container">
+          <div class="test-progress-bar" id="test-progress-bar"></div>
+        </div>
+
+        <!-- Grid of the 6 Tests -->
+        <div class="test-lab-grid">
+          
+          <!-- Test 1: Resistencia de Aislamiento -->
+          <div class="test-card" id="test-card-insulation">
+            <div class="test-badge pending" id="badge-insulation">Pendiente</div>
+            <h4 class="test-name">Resistencia de Aislamiento (Megado)</h4>
+            <div class="test-data-block" id="data-insulation">
+              <div class="test-data-row"><span>Tensión Ensayo AT:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>AT - BT:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>AT - Tierra:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>BT - Tierra:</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Norma: IEEE C57.12.90</span>
+              <span>Límite: > 1,500 MΩ</span>
+            </div>
+          </div>
+
+          <!-- Test 2: Índice de Polarización -->
+          <div class="test-card" id="test-card-ip">
+            <div class="test-badge pending" id="badge-ip">Pendiente</div>
+            <h4 class="test-name">Índice de Polarización (IP)</h4>
+            <div class="test-data-block" id="data-ip">
+              <div class="test-data-row"><span>Fórmula:</span> <span class="test-data-val" style="font-size: 0.75rem;">R(10 min) / R(1 min)</span></div>
+              <div class="test-data-row"><span>Resistencia 1 min:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Resistencia 10 min:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Índice Calculado:</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Norma: IEEE 43-2013</span>
+              <span>Límite: > 1.5 (Aceptable)</span>
+            </div>
+          </div>
+
+          <!-- Test 3: TTR - Relación de Transformación -->
+          <div class="test-card" id="test-card-ttr">
+            <div class="test-badge pending" id="badge-ttr">Pendiente</div>
+            <h4 class="test-name">Relación de Transformación (TTR)</h4>
+            <div class="test-data-block" id="data-ttr">
+              <div class="test-data-row"><span>TAP Seleccionado:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Fase A (H1-H2):</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Fase B (H2-H3):</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Max. Desviación:</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Norma: ASTM / IEEE</span>
+              <span>Límite: Desv. < 0.5%</span>
+            </div>
+          </div>
+
+          <!-- Test 4: Resistencia de Devanados -->
+          <div class="test-card" id="test-card-winding">
+            <div class="test-badge pending" id="badge-winding">Pendiente</div>
+            <h4 class="test-name">Resistencia de Devanados (Ducter)</h4>
+            <div class="test-data-block" id="data-winding">
+              <div class="test-data-row"><span>AT (H1-H2):</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>BT (X1-X2):</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Desequilibrio AT:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Desequilibrio BT:</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Norma: IEEE C57.12.90</span>
+              <span>Desequilibrio: < 2.0%</span>
+            </div>
+          </div>
+
+          <!-- Test 5: Tangente Delta -->
+          <div class="test-card" id="test-card-tandelta">
+            <div class="test-badge pending" id="badge-tandelta">Pendiente</div>
+            <h4 class="test-name">Factor de Disipación (Tan δ)</h4>
+            <div class="test-data-block" id="data-tandelta">
+              <div class="test-data-row"><span>Devanado AT - Tierra:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Devanado BT - Tierra:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Entre Devanados AT-BT:</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Detección de Humedad</span>
+              <span>Límite: < 0.5% (XLPE/Aceite)</span>
+            </div>
+          </div>
+
+          <!-- Test 6: Corriente de Excitación -->
+          <div class="test-card" id="test-card-excitation">
+            <div class="test-badge pending" id="badge-excitation">Pendiente</div>
+            <h4 class="test-name">Corriente de Excitación</h4>
+            <div class="test-data-block" id="data-excitation">
+              <div class="test-data-row"><span>Tensión Prueba:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Fase lateral A (H1):</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Fase central B (H2):</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Fase lateral C (H3):</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Verificación Núcleo</span>
+              <span>Perfil: L-C-L (C inferior)</span>
+            </div>
+          </div>
+
+          <!-- Test 7: Tensión Aplicada VLF (Very Low Frequency) -->
+          <div class="test-card" id="test-card-vlf">
+            <div class="test-badge pending" id="badge-vlf">Pendiente</div>
+            <h4 class="test-name">Tensión Aplicada VLF (0.1 Hz)</h4>
+            <div class="test-data-block" id="data-vlf">
+              <div class="test-data-row"><span>Tensión Ensayo VLF:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Tiempo de Ensayo:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Corriente Fuga Máx:</span> <span class="test-data-val">---</span></div>
+              <div class="test-data-row"><span>Resultado Dieléctrico:</span> <span class="test-data-val">---</span></div>
+            </div>
+            <div class="test-footer-limits">
+              <span>Norma: IEEE 400.2</span>
+              <span>Límite: Sin Descarga Disruptiva</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PLAN DE ACCIÓN CAPA -->
+    <section id="capa-tab" class="tab-pane">
+      <div class="card">
+        <h3 class="card-title"><span class="icon">🛡️</span> Plan de Acciones Correctivas y Preventivas (CAPA)</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Plan estructurado de contingencia y prevención técnica diseñado a partir del análisis Ishikawa y los hallazgos de campo para garantizar confiabilidad a largo plazo en el sistema eléctrico del transformador.
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 80px;">ID</th>
+                <th>Acción Definida</th>
+                <th>Tipo de Acción</th>
+                <th>Origen RCA Relacionado</th>
+                <th>Responsable</th>
+                <th>Plazo / Frecuencia</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CAPA-01</strong></td>
+                <td>Sustitución de acometida dañada por conductor XLPE 15 kV y terminales premoldeadas interiores respetando radios de curvatura rígidos.</td>
+                <td><span style="color: #6ee7b7; font-weight: 600;">Correctiva Inmediata</span></td>
+                <td>Materiales / Mano de Obra</td>
+                <td>Contratista OC 4500041506</td>
+                <td>Inmediato (Ejecutado)</td>
+                <td><span class="status-badge completed">✓ Ejecutado</span></td>
+              </tr>
+              <tr>
+                <td><strong>CAPA-02</strong></td>
+                <td>Ejecución de protocolo completo de pruebas eléctricas (Aislamiento, TTR, Resistencia, Tan δ, Excitación) pre-energización.</td>
+                <td><span style="color: #6ee7b7; font-weight: 600;">Validación</span></td>
+                <td>Medición</td>
+                <td>Área de Pruebas Especializadas</td>
+                <td>Inmediato (Ejecutado)</td>
+                <td><span class="status-badge completed">✓ Ejecutado</span></td>
+              </tr>
+              <tr>
+                <td><strong>CAPA-03</strong></td>
+                <td>Inspecciones termográficas semestrales de terminales premoldeadas y pasatapas de AT/BT bajo carga para detectar puntos calientes.</td>
+                <td><span style="color: #60a5fa; font-weight: 600;">Preventiva</span></td>
+                <td>Maquinaria / Medio Ambiente</td>
+                <td>Mantenimiento Interno</td>
+                <td>Cada 6 meses</td>
+                <td><span class="status-badge ongoing">⏳ Programado</span></td>
+              </tr>
+              <tr>
+                <td><strong>CAPA-04</strong></td>
+                <td>Sello estanco de cárcamos y ductos de paso de cables de acometida con espuma expansiva impermeable para evitar humedad persistente.</td>
+                <td><span style="color: #60a5fa; font-weight: 600;">Preventiva</span></td>
+                <td>Medio Ambiente</td>
+                <td>Obras Civiles / Manto.</td>
+                <td>Próxima parada técnica</td>
+                <td><span class="status-badge pending">⚫ Pendiente</span></td>
+              </tr>
+              <tr>
+                <td><strong>CAPA-05</strong></td>
+                <td>Capacitación y auditoría de procedimientos de montaje de terminales premoldeadas a contratistas antes de firmar actas de recibo.</td>
+                <td><span style="color: #fca5a5; font-weight: 600;">Sistémica / Procesos</span></td>
+                <td>Mano de Obra / Métodos</td>
+                <td>Interventoría / Compras</td>
+                <td>Anual / En contrataciones</td>
+                <td><span class="status-badge ongoing">⏳ Programado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Dashboard de Ingeniería Eléctrica - Análisis de Fallas & Comisionamiento de Activos</p>
+      <p style="margin-top: 0.25rem; font-size: 0.75rem;">Diseñado de forma premium con rigor técnico según normas IEEE, ASTM y NETA.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
